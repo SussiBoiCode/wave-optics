@@ -1158,4 +1158,21 @@ function start(){
 }
 Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]).then(start);
 </script>
+<script>
+(function(){
+  document.documentElement.style.touchAction='manipulation';
+  document.body.style.cursor='pointer';
+  let sx=0,sy=0,st=0;
+  addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+  addEventListener('touchend',e=>{
+    if(e.touches.length)return;
+    e.preventDefault();
+    const rot=document.getElementById('rot');
+    if(rot&&rot.contains(e.target)){rot.classList.add('x');return}
+    const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();return}
+    if(Math.abs(dx)<15&&Math.abs(dy)<15&&Date.now()-st<600){t.clientX<innerWidth/3?prev():next()}
+  },{passive:false});
+})();
+</script>
 </body></html>
